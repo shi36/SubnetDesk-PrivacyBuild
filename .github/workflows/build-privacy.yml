@@ -46,7 +46,8 @@ jobs:
 
   run-flutter-nightly-build:
     name: Build Windows / macOS / Linux packages
-    if: github.event_name == 'push' && contains(github.event.head_commit.message, '[upstream-sync]')
+    needs: sync-upstream
+    if: github.event_name == 'workflow_dispatch'
     uses: ./.github/workflows/flutter-build.yml
     secrets: inherit
     with:
