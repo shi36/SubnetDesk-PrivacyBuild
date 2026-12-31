@@ -59,33 +59,6 @@ jobs:
   generate-bridge:
     uses: ./.github/workflows/bridge.yml
 
-  build-for-windows-win7:
-    needs: generate-bridge
-    uses: ./.github/workflows/windows-win7-flutter.yml
-    with:
-      reuse-generated-bridge: true
-
-  publish-windows-win7:
-    needs: build-for-windows-win7
-    if: ${{ inputs.publish-release }}
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
-      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
-        with:
-          name: subnetdesk-win7-x64-flutter-test
-          path: win7-artifacts
-      - name: Publish the default Win7-compatible Windows downloads
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          mkdir release-assets
-          cp "win7-artifacts/win7-dist/subnetdesk-${VERSION}-win7-x64-flutter.zip" "release-assets/subnetdesk-${VERSION}-x86_64-portable.zip"
-          cp "win7-artifacts/win7-dist/subnetdesk-${VERSION}-win7-x64-flutter-setup.exe" "release-assets/subnetdesk-${VERSION}-x86_64-setup.exe"
-          for asset in release-assets/*; do
-            bash scripts/upload_release_asset_with_retry.sh "$TAG_NAME" "$asset"
-          done
-
   build-RustDeskTempTopMostWindow:
     uses: ./.github/workflows/third-party-RustDeskTempTopMostWindow.yml
     strategy:
@@ -2317,7 +2290,6 @@ jobs:
     name: Organize release downloads by system and architecture
     if: ${{ always() && inputs.publish-release }}
     needs:
-      - publish-windows-win7
       - build-for-windows-flutter
       - build-rustdesk-ios
       - build-for-macOS
