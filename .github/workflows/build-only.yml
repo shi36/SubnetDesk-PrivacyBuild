@@ -1,0 +1,14 @@
+name: Build SubnetDesk Privacy Edition (latest main)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    uses: ./.github/workflows/flutter-build.yml
+    secrets: inherit
+    with:
+      upload-artifact: true
+      publish-release: true
+      build-mobile: false
+      upload-tag: "nightly"
