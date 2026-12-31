@@ -32,7 +32,8 @@ jobs:
       - name: Assemble tree = upstream + our changed files
         run: |
           find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
-          cp -a "$RUNNER_TEMP/upstream/." ./
+          tar -C "$RUNNER_TEMP/upstream" --exclude='./.git' -cf - . | tar -xf -
+          find . -mindepth 2 -name .git -not -path './.git/*' -exec rm -rf {} +
           rm -rf .gitmodules .github
           mkdir -p .github/workflows
           cp -a "$RUNNER_TEMP/our_workflows/." .github/workflows/
