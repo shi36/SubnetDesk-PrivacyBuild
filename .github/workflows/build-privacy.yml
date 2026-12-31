@@ -15,32 +15,29 @@ jobs:
     if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     steps:
-      - name: Checkout build-config (our changed files + workflows)
+      - name: Checkout this repo
         uses: actions/checkout@v4
         with:
-          ref: build-config
-          path: cfg
+          fetch-depth: 0
 
-      - name: Checkout main (target build branch)
-        uses: actions/checkout@v4
-        with:
-          ref: main
-          path: work
+      - name: Save our changed files and workflows
+        run: |
+          cp -a patch "$RUNNER_TEMP/our_patch"
+          cp -a .github/workflows "$RUNNER_TEMP/our_workflows"
 
       - name: Clone upstream source directly
         run: |
           git clone --depth 1 --recurse-submodules https://github.com/zibo-chen/SubnetDesk.git "$RUNNER_TEMP/upstream"
 
       - name: Assemble tree = upstream + our changed files
-        working-directory: work
         run: |
           find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
           tar -C "$RUNNER_TEMP/upstream" --exclude='./.git' -cf - . | tar -xf -
           find . -mindepth 2 -name .git -not -path './.git/*' -exec rm -rf {} +
           rm -rf .gitmodules .github
           mkdir -p .github/workflows
-          cp -a "$GITHUB_WORKSPACE/cfg/.github/workflows/." .github/workflows/
-          cp -a "$GITHUB_WORKSPACE/cfg/patch/." ./
+          cp -a "$RUNNER_TEMP/our_workflows/." .github/workflows/
+          cp -a "$RUNNER_TEMP/our_patch/." ./
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
