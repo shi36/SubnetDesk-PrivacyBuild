@@ -276,7 +276,7 @@ void enterLanLoginDialog(
     await _connectDialog(
       sessionId,
       dialogManager,
-      osUsernameController: TextEditingController(),
+      osUsernameController: TextEditingController(text: 'admin'),
       osPasswordController: TextEditingController(),
       osAccountDescTip: description,
       lanAccess: true,
@@ -442,14 +442,15 @@ _connectDialog(
     }
 
     submit() {
-      if (osUsernameController != null) {
+      if (osUsernameController != null && !lanAccess) {
         if (osUsernameController.text.trim().isEmpty) {
           errUsername.value = translate('Empty Username');
           setState(() {});
           return;
         }
       }
-      final osUsername = osUsernameController?.text.trim() ?? '';
+      final osUsername =
+          osUsernameController?.text.trim() ?? (lanAccess ? 'admin' : '');
       final osPassword = osPasswordController?.text ?? '';
       final password = passwordController?.text.trim() ?? '';
       if (lanAccess) {
