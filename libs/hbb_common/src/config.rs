@@ -1076,7 +1076,12 @@ impl Config {
     }
 
     pub fn get_lan_access_username() -> String {
-        CONFIG.read().unwrap().access_username.clone()
+        let username = CONFIG.read().unwrap().access_username.clone();
+        if username.is_empty() {
+            DEFAULT_LAN_ACCESS_USERNAME.to_owned()
+        } else {
+            username
+        }
     }
 
     pub fn get_credential_revision() -> u64 {

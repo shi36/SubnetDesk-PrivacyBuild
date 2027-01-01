@@ -142,7 +142,7 @@ fn validate_host(host: &str) -> Result<()> {
 pub fn validate_username(value: &str) -> Result<String> {
     let value = value.trim();
     if value.is_empty() {
-        bail!("Access username is required");
+        return Ok(crate::config::DEFAULT_LAN_ACCESS_USERNAME.to_owned());
     }
     if value.len() > MAX_USERNAME_LEN {
         bail!("Access username is too long");
