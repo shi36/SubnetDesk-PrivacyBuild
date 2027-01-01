@@ -60,12 +60,14 @@ jobs:
     uses: ./.github/workflows/bridge.yml
 
   build-for-windows-win7:
+    if: ${{ false }} # Win7 is not a release target for this privacy build
     needs: generate-bridge
     uses: ./.github/workflows/windows-win7-flutter.yml
     with:
       reuse-generated-bridge: true
 
   publish-windows-win7:
+    if: ${{ false }}
     needs: build-for-windows-win7
     if: ${{ inputs.publish-release }}
     runs-on: ubuntu-24.04
@@ -2317,7 +2319,6 @@ jobs:
     name: Organize release downloads by system and architecture
     if: ${{ always() && inputs.publish-release }}
     needs:
-      - publish-windows-win7
       - build-for-windows-flutter
       - build-rustdesk-ios
       - build-for-macOS
