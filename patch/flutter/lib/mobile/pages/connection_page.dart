@@ -130,12 +130,10 @@ class _ConnectionPageState extends State<ConnectionPage>
     bool isTerminal = false,
   }) async {
     final endpoint = _idController.id;
-    final username = _usernameController.text.trim();
+    const username = 'admin';
     final password = _passwordController.text;
-    if (endpoint.isEmpty || (username.isEmpty && password.isNotEmpty)) {
-      showToast(
-        '${translate('Local Address')} · ${translate('Username')} · ${translate('Password')}',
-      );
+    if (endpoint.isEmpty) {
+      showToast('${translate('Local Address')} · ${translate('Password')}');
       return;
     }
     await connect(
@@ -397,15 +395,6 @@ class _ConnectionPageState extends State<ConnectionPage>
             true,
           ).marginOnly(bottom: 10, top: 15, left: 12),
         w,
-        TextField(
-          controller: _usernameController,
-          autocorrect: false,
-          enableSuggestions: false,
-          decoration: InputDecoration(
-            labelText: translate('Username'),
-            prefixIcon: const Icon(Icons.person_outline),
-          ),
-        ).marginSymmetric(horizontal: 4, vertical: 4),
         TextField(
           controller: _passwordController,
           obscureText: true,

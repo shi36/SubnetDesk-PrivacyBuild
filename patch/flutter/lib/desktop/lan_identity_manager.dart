@@ -179,7 +179,7 @@ Future<String?> showLanIdentityEditor(
                 jsonDecode(
                       bind.mainCreateLanIdentity(
                         name: nameController.text,
-                        username: usernameController.text,
+                        username: 'admin',
                         password: passwordController.text,
                         makeDefault: makeDefault,
                       ),
@@ -199,7 +199,7 @@ Future<String?> showLanIdentityEditor(
             final error = bind.mainUpdateLanIdentity(
               identityId: identity.id,
               name: nameController.text,
-              username: usernameController.text,
+              username: 'admin',
               password: passwordController.text,
               makeDefault: makeDefault,
             );
@@ -232,16 +232,6 @@ Future<String?> showLanIdentityEditor(
                   decoration: InputDecoration(
                     labelText: translate('Name'),
                     prefixIcon: const Icon(Icons.badge_outlined),
-                  ),
-                ),
-                const SizedBox(height: 12),
-                TextField(
-                  controller: usernameController,
-                  autocorrect: false,
-                  enableSuggestions: false,
-                  decoration: InputDecoration(
-                    labelText: translate('Username'),
-                    prefixIcon: const Icon(Icons.person_outline),
                   ),
                 ),
                 const SizedBox(height: 12),
