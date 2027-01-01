@@ -508,13 +508,14 @@ _connectDialog(
       return Column(
         children: [
           if (osAccountDescTip != null) descWidget(translate(osAccountDescTip)),
-          DialogTextField(
-            title: translate(DialogTextField.kUsernameTitle),
-            controller: osUsernameController,
-            prefixIcon: DialogTextField.kUsernameIcon,
-            errorText: null,
-          ),
-          if (errUsername.value.isNotEmpty)
+          if (!lanAccess)
+            DialogTextField(
+              title: translate(DialogTextField.kUsernameTitle),
+              controller: osUsernameController,
+              prefixIcon: DialogTextField.kUsernameIcon,
+              errorText: null,
+            ),
+          if (!lanAccess && errUsername.value.isNotEmpty)
             Align(
               alignment: Alignment.centerLeft,
               child: SelectableText(
