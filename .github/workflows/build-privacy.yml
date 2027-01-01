@@ -47,15 +47,3 @@ jobs:
           git add -f .
           git commit -m "sync upstream + apply privacy patches [upstream-sync]" || echo "no changes to commit"
           git push origin HEAD:main
-
-  run-flutter-nightly-build:
-    name: Build Windows / macOS / Linux packages
-    needs: sync-upstream
-    if: github.event_name == 'workflow_dispatch'
-    uses: ./.github/workflows/flutter-build.yml
-    secrets: inherit
-    with:
-      upload-artifact: true
-      publish-release: true
-      build-mobile: false
-      upload-tag: "nightly"
